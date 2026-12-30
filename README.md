@@ -1,72 +1,67 @@
-# ChipTech — RV University
+<p align="center">
+  <a href="https://chiptech-rvu.vercel.app"><img src="docs/images/banner.webp" alt="ChipTech, RV University. Make something that works. A glowing circuit board floats beside the title." width="100%"></a>
+</p>
 
-The active website for ChipTech, RV University’s student electronics and hardware community.
+This is the website of ChipTech, RV University's student electronics and hardware club. It tells you what the club does, what's coming up, who runs it and how to join.
 
-**Website:** [chiptech-rvu.vercel.app](https://chiptech-rvu.vercel.app)
+**[Visit the site](https://chiptech-rvu.vercel.app)**
 
-## Explore
+## What's on it
 
-- **Home:** club introduction, interactive circuit artwork, events, and joining information.
-- **Events:** upcoming activities and the detailed [Ideathon 4.0 programme](https://chiptech-rvu.vercel.app/events/ideathon-4), including the original college poster.
-- **People:** official core-team announcements and individual animated taglines.
-- **Projects:** soldering reference video, an interactive LED-current calculator, and a complete series-circuit schematic.
-- **Blogs:** an illustrated reading room, ready for club articles.
-- **News, vlogs, photography, awards, and leaderboards:** dedicated destinations for club activity. Unpublished content is shown honestly rather than filled with invented records.
+| Page | What you'll find |
+|---|---|
+| **Home** | Who the club is, a circuit board you can switch on, and how to join |
+| **Events** | What's coming up, with the full [Ideathon 4.0 programme](https://chiptech-rvu.vercel.app/events/ideathon-4) |
+| **People** | The core team, as the club announced it |
+| **Projects** | A soldering clip, an LED current calculator and a complete series circuit |
+| **Blogs** | A reading room, ready for the club's first articles |
+| **News, photos, vlogs, awards, leaderboards** | A page each. Anything not published yet says so |
 
-## Development
+## Run it
 
-Requires Node.js 24 and pnpm. The exact pnpm version is specified in `package.json`.
+You need Node.js 24 and pnpm.
 
-```sh
+```bash
+git clone https://github.com/francisreubenr-rvu/chiptech-cinematic-site.git
+cd chiptech-cinematic-site
 pnpm install --frozen-lockfile
 pnpm dev --port 3077
 ```
 
-Open http://localhost:3077.
+Open `http://localhost:3077`. Use `pnpm check` for types and `pnpm build` for a production build.
 
-```sh
-pnpm check    # TypeScript
-pnpm build    # Vite client and Express server
-pnpm preview  # Preview the Vite build locally
+## Put it online
+
+The Vercel project is called `chiptech`. It isn't connected to GitHub, so a push doesn't change the live site. Deploy by hand:
+
+```bash
+vercel link --project chiptech
+vercel deploy          # a preview to check
+vercel deploy --prod   # the live site
 ```
 
-## Project structure
+After a deploy, open a few pages directly, play the media, and look at it on a phone.
+
+## Files
 
 ```text
-client/src/pages/        Route content
-client/src/components/  Shared layout, media, animation, and experiments
-client/src/lib/         Club data and source-backed media records
-client/src/signal.css   Current visual system and responsive refinements
-client/public/          Local images and video
-server/                 Optional Express server
-DESIGN.md               Design direction and accessibility decisions
-docs/LIVE-SITE.md       Source provenance, content caveats, and verification notes
-vercel.json             Vercel build output and client-side route fallback
+client/src/pages/        one file per page
+client/src/components/   layout, media, animation and the circuit board
+client/src/lib/          club details and media records
+client/src/signal.css    the current look
+client/public/           pictures and video
+server/                  an optional Express server, not used on Vercel
+docs/                    source notes, planning history and pictures
+DESIGN.md                design direction and accessibility choices
 ```
 
-The frontend uses React, TypeScript, Vite, Wouter, and Tailwind CSS. Animations include pause controls where appropriate and respect reduced-motion preferences.
+Built with React, TypeScript, Vite, Wouter and Tailwind CSS. Animations can be paused and follow your reduced-motion setting.
 
-## Deployment
+## Credits
 
-The existing Vercel project is named `chiptech`. It serves the static client from `dist/public`; `dist/index.js` is the optional Express server and is not the Vercel static entry point. Client routes rewrite to `index.html`.
+- Names, roles, taglines and announcement slides come from [ChipTech's Instagram](https://www.instagram.com/chiptech_rvu/). They are a dated selection, not a live feed.
+- Ideathon 3.0 photos come from the club's album. The Ideathon 4.0 poster is shown as the college made it.
+- Event details are summarised from the [Unstop listing](https://unstop.com/competitions/ideathon-40-rv-university-bangalore-1750113). Where it and the poster differ, the page says so.
+- The soldering clip is by Circuitmix and links to the original. The fox in the reading room is AI-generated and labelled as fiction.
 
-The Vercel project is not connected to GitHub for automatic deployment. After pushing a verified change, deploy explicitly from a checkout linked to the correct project:
-
-```sh
-vercel link --project chiptech
-vercel deploy          # Preview
-vercel deploy --prod   # Production, when approved
-```
-
-Verify direct route loads, media playback, and mobile layouts on the resulting deployment. Do not commit `.vercel` or environment files.
-
-## Content and attribution
-
-- Team names, roles, taglines, and announcement slides come from the [official ChipTech Instagram account](https://www.instagram.com/chiptech_rvu/). The imported feed is a dated selection, not a complete or automatically synchronized Instagram feed.
-- Ideathon 3.0 photography comes from the club-supplied album. The Ideathon 4.0 college poster is preserved in its original design.
-- Event details are summarized from the [RV University Unstop listing](https://unstop.com/competitions/ideathon-40-rv-university-bangalore-1750113). Differences between the listing and college poster are disclosed on the event page; confirm final logistics with the organizer.
-- The fox reading-room illustration is original AI-generated artwork, labelled as a fictional scene.
-- The soldering clip is attributed to Circuitmix and linked to its original Pinterest post. It is external inspiration, not ChipTech event footage.
-- The workbench calculator is an illustrative electrical model: a 9 V supply and a red LED with an assumed 2 V forward drop. Actual component characteristics vary.
-
-See [source and verification notes](docs/LIVE-SITE.md) for detailed provenance. Third-party assets retain their respective owners’ rights; their inclusion does not grant reuse rights.
+[docs/LIVE-SITE.md](docs/LIVE-SITE.md) lists every source. Third-party media belongs to its owners, and using it here doesn't pass on any rights.
